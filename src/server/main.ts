@@ -12,7 +12,8 @@ import { servable } from '../shared/feed.ts';
 
 const PORT = Number(process.env.PORT) || 8787;
 const HOST = process.env.HOST || '127.0.0.1';
-const DIST = path.resolve(fileURLToPath(new URL('../dist', import.meta.url)));
+/** 보여 줄 화면 폴더. 기본은 앱(dist), 웹사이트를 배포할 때는 `node server/main.ts dist-site`. */
+const DIST = path.resolve(fileURLToPath(new URL('..', import.meta.url)), process.argv[2] === 'dist-site' ? 'dist-site' : 'dist');
 const COLLECT_EVERY = 6 * 3_600_000;
 const MAX_BODY = 64 * 1024;
 
@@ -86,7 +87,7 @@ async function serveStatic(res: ServerResponse, pathname: string) {
   if (!ok) {
     if (path.extname(pathname)) throw new HttpError(404, '없는 파일입니다');
     file = path.join(DIST, 'index.html');
-    if (!(await stat(file).then(() => true, () => false))) throw new HttpError(404, '먼저 npm run build를 실행하세요');
+    if (!(await stat(file).then(() => true, () => false))) throw new HttpError(404, '먼저 npm run build(웹사이트는 npm run build:site)를 실행하세요');
   }
   res.writeHead(200, { 'content-type': TYPES[path.extname(file)] ?? 'application/octet-stream', 'x-content-type-options': 'nosniff' });
   createReadStream(file).pipe(res);

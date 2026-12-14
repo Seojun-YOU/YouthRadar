@@ -52,7 +52,9 @@
 ```bash
 cd src
 npm install
-npm run dev        # API(8787) + 웹(5173) 동시 실행 → http://localhost:5173
+npm run dev        # API(8787) + 앱(5173) + 웹사이트(5174) 동시 실행
+#   앱(아이폰 화면): http://localhost:5173
+#   웹사이트(PC 화면): http://localhost:5174  (저장한 내 정보는 앱과 따로예요)
 ```
 
 프로덕션처럼 한 서버로 실행:
@@ -83,7 +85,9 @@ npm start          # 빌드 후 http://127.0.0.1:8787 에서 제공
 
 | 명령 | 설명 |
 |---|---|
-| `npm run dev` | 개발 서버(API + 웹) |
+| `npm run dev` | 개발 서버(API + 앱 + 웹사이트) |
+| `npm run build:site` / `npm run start:site` | 웹사이트 빌드 / 빌드 후 8787에서 웹사이트 제공 |
+| `npm run dev:site` | 웹사이트만(5174). 정책 수집 데이터를 보려면 API(`npm run dev:api`)도 필요 |
 | `npm start` | 빌드 후 단일 서버 실행 |
 | `npm run build` | 타입 검사 + 프로덕션 빌드(`dist/`) |
 | `npm run collect` | 정책을 한 번 수집(`YOUTHCENTER_API_KEY` 또는 `DATA_GO_KR_KEY` 필요) |
@@ -137,6 +141,15 @@ Node 22.18 이상이 있는 서버(Render, Railway, 직접 운영하는 VM 등)�
 | 빌드 | `npm run build` |
 | 실행 | `node server/main.ts` |
 | 환경 변수 | `HOST=0.0.0.0`(필수), `PORT`(호스팅이 지정), 필요하면 `YOUTHCENTER_API_KEY`, `DATA_GO_KR_KEY`, `ANTHROPIC_API_KEY` |
+
+**웹사이트(PC 화면)를 따로 배포**할 때는 서비스를 하나 더 만들고 두 줄만 바꾼다. 나머지(설치·환경 변수)는 같다.
+
+| 항목 | 값 |
+|---|---|
+| 빌드 | `npm run build:site` |
+| 실행 | `node server/main.ts dist-site` |
+
+두 서비스는 주소가 달라 저장한 내 정보가 공유되지 않고, 정책 수집도 각각 한다.
 
 - 키는 호스팅의 환경 변수에만 넣는다. 저장소에 올리지 않는다.
 - 수집한 정책(`data/live/`)은 저장소에 없다. 수집 키가 하나도 없으면 내장 데이터만 보인다. 디스크가 유지되지 않는 호스팅에서는 다시 시작할 때마다 새로 수집한다.

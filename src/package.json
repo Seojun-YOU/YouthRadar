@@ -7,11 +7,14 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev": "concurrently -k -n api,web,site \"npm:dev:api\" \"npm:dev:web\" \"npm:dev:site\"",
     "dev:api": "node --env-file-if-exists=.env --watch server/main.ts",
     "dev:web": "vite",
+    "dev:site": "vite -c vite.site.config.ts",
     "build": "tsc && vite build",
+    "build:site": "tsc && vite build -c vite.site.config.ts",
     "start": "npm run build && node --env-file-if-exists=.env server/main.ts",
+    "start:site": "npm run build:site && node --env-file-if-exists=.env server/main.ts dist-site",
     "collect": "node --env-file-if-exists=.env server/collect-cli.ts",
     "test": "vitest run",
     "typecheck": "tsc"

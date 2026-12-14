@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko" data-site>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="내 조건에 맞는 청년 지원정책을 찾아 주는 웹사이트" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f4f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#23242b" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        var t = JSON.parse(localStorage.getItem('youthradar.v1') || '{}').theme;
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <title>YouthRadar 웹</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

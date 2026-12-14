@@ -212,7 +212,8 @@ export function Sheet({ title, onClose, children, right }: { title: string; onCl
   return (
     <>
       <div className="scrim" onClick={onClose} />
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
+      {/* 넓은 웹 화면에서는 옆 패널이라 뒤의 목록을 계속 쓸 수 있다(site/site.css) */}
+      <div className="sheet" role="dialog" aria-modal={!(document.documentElement.hasAttribute('data-site') && matchMedia('(min-width: 1200px)').matches)} aria-label={title} tabIndex={-1} ref={ref}>
         <div className="sheet-bar">
           <span style={{ minWidth: 60 }}>{right}</span>
           <h2>{title}</h2>
